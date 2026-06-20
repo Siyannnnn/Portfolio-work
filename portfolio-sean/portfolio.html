@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sean | Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #0a0d0f;
+    --bg2:      #0e1215;
+    --bg3:      #131820;
+    --panel:    #111418;
+    --border:   #1e2830;
+    --green:    #00e5a0;
+    --cyan:     #00c8e0;
+    --amber:    #f5a623;
+    --red:      #ff4d6d;
+    --muted:    #3a4a56;
+    --text:     #c8d8e4;
+    --text2:    #7a9baa;
+    --mono:     'JetBrains Mono', monospace;
+    --sans:     'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 56px;
+    background: rgba(10,13,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--green);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo span { color: var(--text2); }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text2);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::before {
+    content: '// ';
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a:hover::before { color: var(--green); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 80px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.4;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.06) 0%, transparent 70%);
+    top: 50%; left: 30%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--green);
+  }
+
+  .hero-name {
+    font-family: var(--sans);
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .hero-title {
+    font-family: var(--sans);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .cursor-blink {
+    display: inline-block;
+    width: 3px; height: 1em;
+    background: var(--green);
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  .hero-desc {
+    font-size: 14px;
+    color: var(--text2);
+    max-width: 540px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  .hero-desc .hl { color: var(--cyan); }
+
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: #0a0d0f;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover { background: #00ffb3; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,229,160,0.25); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text2);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+  .hero-stats {
+    position: absolute; right: 48px; bottom: 48px;
+    display: flex; flex-direction: column; gap: 24px;
+  }
+
+  .stat {
+    text-align: right;
+    padding-right: 16px;
+    border-right: 2px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: var(--sans);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .stat-label { font-size: 11px; color: var(--text2); letter-spacing: 0.1em; }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 96px 48px;
+    position: relative;
+  }
+
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 64px;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(0,229,160,0.06);
+    border: 1px solid rgba(0,229,160,0.15);
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: var(--sans);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border) 0%, transparent 100%);
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text2);
+    margin-bottom: 16px;
+    line-height: 1.9;
+  }
+
+  .about-text p .hl { color: var(--cyan); }
+  .about-text p .hg { color: var(--green); }
+
+  .terminal-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    background: var(--bg3);
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .terminal-title { font-size: 11px; color: var(--muted); margin-left: auto; margin-right: auto; }
+
+  .terminal-body { padding: 20px 24px; font-size: 13px; }
+
+  .t-line { display: flex; gap: 8px; margin-bottom: 6px; }
+  .t-prompt { color: var(--green); user-select: none; }
+  .t-cmd { color: var(--cyan); }
+  .t-comment { color: var(--muted); }
+  .t-out { color: var(--text); padding-left: 16px; }
+  .t-key { color: var(--amber); }
+  .t-val { color: var(--text2); }
+  .t-string { color: #a8cc7a; }
+  .t-num { color: #d19a66; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-group {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-group::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent, var(--green));
+  }
+
+  .skill-group:hover { border-color: var(--accent, var(--green)); transform: translateY(-2px); }
+
+  .skill-group-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent, var(--green));
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .skill-group-title::before { content: '▸'; }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .skill-tag {
+    font-size: 12px;
+    color: var(--text);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+
+  .skill-tag:hover {
+    background: rgba(0,229,160,0.06);
+    border-color: rgba(0,229,160,0.3);
+    color: var(--green);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+
+  .timeline { position: relative; padding-left: 32px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--green) 0%, var(--border) 100%);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 56px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -36px; top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+  }
+
+  .timeline-meta {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+
+  .job-title {
+    font-family: var(--sans);
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .job-company {
+    font-size: 13px;
+    color: var(--green);
+    padding: 2px 10px;
+    border: 1px solid rgba(0,229,160,0.25);
+    border-radius: 2px;
+  }
+
+  .job-period {
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+    letter-spacing: 0.08em;
+  }
+
+  .job-desc {
+    color: var(--text2);
+    margin-bottom: 16px;
+    line-height: 1.8;
+  }
+
+  .job-achievements { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+  .job-achievements li {
+    font-size: 13px;
+    color: var(--text2);
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .job-achievements li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--cyan);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--green), var(--cyan));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .project-card:hover { border-color: rgba(0,229,160,0.2); transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,0.4); }
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .project-num {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    letter-spacing: 0.12em;
+  }
+
+  .project-name {
+    font-family: var(--sans);
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+
+  .project-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+
+  .stack-badge {
+    font-size: 11px;
+    color: var(--cyan);
+    background: rgba(0,200,224,0.06);
+    border: 1px solid rgba(0,200,224,0.15);
+    padding: 2px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .project-links { display: flex; gap: 12px; }
+
+  .project-link {
+    font-size: 11px;
+    color: var(--text2);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .project-link:hover { color: var(--green); }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .edu-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 32px;
+    display: flex; gap: 20px;
+    transition: border-color 0.2s;
+  }
+
+  .edu-card:hover { border-color: rgba(0,229,160,0.25); }
+
+  .edu-icon {
+    width: 40px; height: 40px;
+    border-radius: 4px;
+    background: rgba(0,229,160,0.08);
+    border: 1px solid rgba(0,229,160,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .edu-degree {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .edu-school { font-size: 13px; color: var(--green); margin-bottom: 4px; }
+  .edu-year { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+  .edu-note { font-size: 12px; color: var(--text2); margin-top: 8px; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bg2); }
+
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .contact-intro {
+    font-family: var(--sans);
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 24px;
+  }
+
+  .contact-intro span { color: var(--green); }
+
+  .contact-text { font-size: 13px; color: var(--text2); line-height: 1.9; margin-bottom: 32px; }
+
+  .contact-links { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    text-decoration: none;
+    padding: 14px 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+
+  .contact-item:hover { border-color: var(--green); color: var(--green); transform: translateX(4px); }
+
+  .contact-item-icon { font-size: 16px; width: 24px; text-align: center; }
+
+  .contact-item-label { font-size: 11px; color: var(--muted); margin-bottom: 2px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .contact-item-val { font-size: 13px; }
+
+  /* contact form */
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-label { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .form-input, .form-textarea {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 12px 16px;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .form-input:focus, .form-textarea:focus { border-color: var(--green); }
+  .form-textarea { min-height: 120px; }
+
+  .form-submit {
+    align-self: flex-start;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  footer span { color: var(--green); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in { animation: fadeUp 0.6s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 64px 20px; }
+    #hero { padding: 80px 20px 48px; }
+    .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 32px; }
+    .hero-stats { position: static; flex-direction: row; margin-top: 40px; }
+    .stat { text-align: left; padding-right: 0; padding-left: 16px; border-right: none; border-left: 2px solid var(--border); }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">sean<span>@dev</span>:~$</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow fade-in">Available for opportunities</div>
+    <h1 class="hero-name fade-in delay-1">Sean</h1>
+    <div class="hero-title fade-in delay-2">
+      Full Stack Developer<span class="cursor-blink"></span>
+    </div>
+    <p class="hero-desc fade-in delay-3">
+      I build robust enterprise systems — from <span class="hl">SQL Server</span> stored procedures and
+      <span class="hl">WCF services</span> to responsive <span class="hl">JavaScript</span> frontends.
+      Specializing in <span class="hl">ASP.NET</span> applications and GIS-based infrastructure management.
+    </p>
+    <div class="hero-cta fade-in delay-4">
+      <a href="#projects" class="btn btn-primary">▸ View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Years Exp.</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Projects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">250K+</div>
+      <div class="stat-label">Records Managed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-tag">01</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Hey! I'm <span class="hg">Sean</span>, a Full Stack Developer with a strong focus on enterprise-grade applications. I thrive at the intersection of backend architecture and practical, user-facing interfaces.</p>
+      <p>My core expertise lies in <span class="hl">ASP.NET MVC / Core</span>, <span class="hl">WCF service layers</span>, and <span class="hl">SQL Server</span> — crafting optimized stored procedures, clean service contracts, and maintainable layered architectures that scale.</p>
+      <p>On the frontend, I work with <span class="hl">JavaScript & jQuery</span> using AJAX-driven patterns that keep UIs responsive and snappy without unnecessary full-page reloads.</p>
+      <p>I've built and maintained systems managing <span class="hl">GIS-based utility infrastructure</span> — including electrical poles, lines, load centers, service drops, and customer meters — serving distribution companies with complex operational data.</p>
+      <p>When I'm not coding, I'm thinking about <span class="hl">database performance</span>, query optimization, and clean API design.</p>
+    </div>
+    <div class="terminal-card">
+      <div class="terminal-bar">
+        <span class="dot dot-r"></span>
+        <span class="dot dot-y"></span>
+        <span class="dot dot-g"></span>
+        <span class="terminal-title">sean_profile.json</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line"><span class="t-prompt">$</span><span class="t-cmd">cat sean_profile.json</span></div>
+        <div class="t-line" style="margin-top:8px"><span class="t-out">{</span></div>
+        <div class="t-line"><span class="t-out"><span class="t-key">"name"</span>: <span class="t-string">"Sean"</span>,</span></div>
+        <div class="t-line"><span class="t-out"><span class="t-key">"role"</span>: <span class="t-string">"Full Stack Developer"</span>,</span></div>
+        <div class="t-line"><span class="t-out"><span class="t-key">"location"</span>: <span class="t-string">"Philippines 🇵🇭"</span>,</span></div>
+        <div class="t-line"><span class="t-out"><span class="t-key">"experience"</span>: <span class="t-num">5</span>,</span></div>
+        <div class="t-line"><span class="t-out"><span class="t-key">"focus"</span>: [</span></div>
+        <div class="t-line"><span class="t-out">&nbsp;&nbsp;<span class="t-string">"Enterprise Systems"</span>,</span></div>
+        <div class="t-line"><span class="t-out">&nbsp;&nbsp;<span class="t-string">"GIS Infrastructure"</span>,</span></div>
+        <div class="t-line"><span class="t-out">&nbsp;&nbsp;<span class="t-string">"SQL Performance"</span>,</span></div>
+        <div class="t-line"><span class="t-out">&nbsp;&nbsp;<span class="t-string">"API Design"</span></span></div>
+        <div class="t-line"><span class="t-out">],</span></div>
+        <div class="t-line"><span class="t-out"><span class="t-key">"available"</span>: <span class="t-num" style="color:#00e5a0">true</span></span></div>
+        <div class="t-line"><span class="t-out">}</span></div>
+        <div class="t-line" style="margin-top:8px"><span class="t-prompt">$</span><span class="cursor-blink" style="margin-left:4px"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-tag">02</span>
+    <h2 class="section-title">Skills & Tech Stack</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group" style="--accent: var(--green);">
+      <div class="skill-group-title">Backend & Frameworks</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ASP.NET MVC 4.7.2</span>
+        <span class="skill-tag">ASP.NET Core 8</span>
+        <span class="skill-tag">WCF Services</span>
+        <span class="skill-tag">Entity Framework Core</span>
+        <span class="skill-tag">Razor Pages</span>
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">LINQ</span>
+      </div>
+    </div>
+    <div class="skill-group" style="--accent: var(--cyan);">
+      <div class="skill-group-title">Database & Data Layer</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL Server</span>
+        <span class="skill-tag">Stored Procedures</span>
+        <span class="skill-tag">Complex Joins</span>
+        <span class="skill-tag">TVPs</span>
+        <span class="skill-tag">Temp Tables</span>
+        <span class="skill-tag">Query Optimization</span>
+        <span class="skill-tag">Pivot Reports</span>
+        <span class="skill-tag">TRY/CATCH Patterns</span>
+      </div>
+    </div>
+    <div class="skill-group" style="--accent: var(--amber);">
+      <div class="skill-group-title">Frontend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">jQuery</span>
+        <span class="skill-tag">AJAX</span>
+        <span class="skill-tag">Bootstrap 4</span>
+        <span class="skill-tag">HTML5 / CSS3</span>
+        <span class="skill-tag">DataTables</span>
+        <span class="skill-tag">SweetAlert2</span>
+        <span class="skill-tag">EPPlus</span>
+      </div>
+    </div>
+    <div class="skill-group" style="--accent: var(--red);">
+      <div class="skill-group-title">Tools & DevOps</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Visual Studio 2022</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">SQL Server Profiler</span>
+        <span class="skill-tag">IIS</span>
+        <span class="skill-tag">GIS / Mapping</span>
+        <span class="skill-tag">Branch Management</span>
+        <span class="skill-tag">Batch Processing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-tag">03</span>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="job-title">Full Stack Developer</span>
+        <span class="job-company">Electric Distribution Utility</span>
+        <span class="job-period">2020 — PRESENT</span>
+      </div>
+      <p class="job-desc">Lead developer on a GIS-based utility infrastructure management platform covering electrical poles, lines, load centers, service drops, and customer meters for a distribution company.</p>
+      <ul class="job-achievements">
+        <li>Architected a WCF service layer exposing secure CRUD contracts across 15+ data modules</li>
+        <li>Built a customer reporting system managing ~250K records with load-on-demand pagination and Excel export</li>
+        <li>Developed full Audit Log and Dashboard systems with canvas-based donut charts and per-substation summaries</li>
+        <li>Engineered a convention-based query builder using prefixed SQL views as selectable GIS layers</li>
+        <li>Resolved critical 413 errors on large Excel uploads by transitioning to direct DB access with 3,000-row batch processing</li>
+        <li>Optimized pivot report stored procedures by eliminating multiplying LEFT JOINs, reducing row count errors</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="job-title">Junior .NET Developer</span>
+        <span class="job-company">Software Solutions Company</span>
+        <span class="job-period">2018 — 2020</span>
+      </div>
+      <p class="job-desc">Contributed to internal enterprise tools and client-facing web applications built on ASP.NET MVC with SQL Server backends.</p>
+      <ul class="job-achievements">
+        <li>Developed AJAX-driven CRUD modules with DataTables and Bootstrap modals</li>
+        <li>Wrote and optimized SQL Server stored procedures for OLTP environments</li>
+        <li>Collaborated in Git-based workflows with branch management and code review processes</li>
+        <li>Integrated EPPlus for Excel generation across multiple reporting modules</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="job-title">Intern — Web Developer</span>
+        <span class="job-company">Tech Company</span>
+        <span class="job-period">2017 — 2018</span>
+      </div>
+      <p class="job-desc">Assisted senior developers in building internal tooling, learning the fundamentals of layered .NET architecture and relational database design.</p>
+      <ul class="job-achievements">
+        <li>Built data entry forms and report views in ASP.NET WebForms</li>
+        <li>Wrote basic SQL queries and learned stored procedure development patterns</li>
+        <li>Participated in daily standups and agile sprint planning sessions</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-tag">04</span>
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_01</div>
+      <div class="project-name">GIS Utility Infrastructure System</div>
+      <p class="project-desc">Enterprise platform for managing electrical distribution assets — poles, lines, load centers, service drops, and meters. Features full CRUD with modal-driven UI, audit logging, and a pivot-based reporting engine.</p>
+      <div class="project-stack">
+        <span class="stack-badge">ASP.NET MVC</span>
+        <span class="stack-badge">WCF</span>
+        <span class="stack-badge">SQL Server</span>
+        <span class="stack-badge">jQuery</span>
+        <span class="stack-badge">Bootstrap</span>
+        <span class="stack-badge">DataTables</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link">▸ View Details</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_02</div>
+      <div class="project-name">Customer Reporting Dashboard</div>
+      <p class="project-desc">High-volume reporting system for ~250K customer records. Load-on-demand substation tabs, DataTables pagination, EPPlus Excel export, and SweetAlert2 notifications. Fixed FLOAT account number comparison issues and NULL date handling.</p>
+      <div class="project-stack">
+        <span class="stack-badge">ASP.NET Core 8</span>
+        <span class="stack-badge">EF Core</span>
+        <span class="stack-badge">EPPlus</span>
+        <span class="stack-badge">SweetAlert2</span>
+        <span class="stack-badge">SQL Server</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link">▸ View Details</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_03</div>
+      <div class="project-name">Audit Log & Dashboard Panel</div>
+      <p class="project-desc">Full audit logging system wired into login/logout and CRUD actions. Custom canvas-based donut charts, per-substation summary tables, and a fixed-layout dashboard with precise topbar and statusbar constants.</p>
+      <div class="project-stack">
+        <span class="stack-badge">ASP.NET Core 8</span>
+        <span class="stack-badge">Razor Pages</span>
+        <span class="stack-badge">Canvas API</span>
+        <span class="stack-badge">SQL Server</span>
+        <span class="stack-badge">CSS Grid</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link">▸ View Details</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_04</div>
+      <div class="project-name">GIS Query Builder</div>
+      <p class="project-desc">Convention-based spatial query engine using vw_QUERYBUILDER_%-prefixed SQL views as selectable map layers. Enables non-technical users to compose geospatial queries through a UI-driven layer picker.</p>
+      <div class="project-stack">
+        <span class="stack-badge">ASP.NET MVC</span>
+        <span class="stack-badge">SQL Views</span>
+        <span class="stack-badge">JavaScript</span>
+        <span class="stack-badge">GIS</span>
+        <span class="stack-badge">AJAX</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link">▸ View Details</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_05</div>
+      <div class="project-name">Bulk Excel Import Engine</div>
+      <p class="project-desc">Resolved 413 payload errors for large Excel uploads through WCF by migrating to direct DB access with 3,000-row batch inserts, TRY/CATCH error surfacing, and named transaction handling.</p>
+      <div class="project-stack">
+        <span class="stack-badge">C#</span>
+        <span class="stack-badge">WCF</span>
+        <span class="stack-badge">SQL Server</span>
+        <span class="stack-badge">EPPlus</span>
+        <span class="stack-badge">Batch Processing</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link">▸ View Details</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">PROJECT_06</div>
+      <div class="project-name">Load Shifting SQL Engine</div>
+      <p class="project-desc">Refactored a complex load shifting script with TRY/CATCH, named transactions, a #ResolvedWireSize temp table, and trigger re-enablement safety — ensuring data integrity across large-scale redistributions.</p>
+      <div class="project-stack">
+        <span class="stack-badge">T-SQL</span>
+        <span class="stack-badge">Temp Tables</span>
+        <span class="stack-badge">Transactions</span>
+        <span class="stack-badge">SQL Server</span>
+      </div>
+      <div class="project-links">
+        <a href="#" class="project-link">▸ View Details</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-tag">05</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">Bachelor of Science in Information Technology</div>
+        <div class="edu-school">University / College Name</div>
+        <div class="edu-year">2014 — 2018</div>
+        <div class="edu-note">Focused on software development, database systems, and network infrastructure.</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon">📜</div>
+      <div>
+        <div class="edu-degree">Microsoft Certified: Azure Developer Associate</div>
+        <div class="edu-school">Microsoft</div>
+        <div class="edu-year">2022</div>
+        <div class="edu-note">Cloud development patterns, deployment, and Azure services integration.</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon">🛡️</div>
+      <div>
+        <div class="edu-degree">SQL Server Database Administration</div>
+        <div class="edu-school">Online / Self-Study</div>
+        <div class="edu-year">2020</div>
+        <div class="edu-note">Advanced stored procedures, indexing strategies, and query performance tuning.</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-icon">⚡</div>
+      <div>
+        <div class="edu-degree">ASP.NET Core Web Development</div>
+        <div class="edu-school">Online / Self-Study</div>
+        <div class="edu-year">2023</div>
+        <div class="edu-note">Entity Framework Core 8, Razor Pages, middleware, and REST API design patterns.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-tag">06</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-wrapper">
+    <div>
+      <div class="contact-intro">Let's build something<br><span>great together.</span></div>
+      <p class="contact-text">I'm currently open to new opportunities — whether it's a full-time role, a contract project, or a technical collaboration. Drop me a message and I'll get back to you promptly.</p>
+      <div class="contact-links">
+        <a href="mailto:sean@email.com" class="contact-item">
+          <span class="contact-item-icon">✉</span>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val">sean@email.com</div>
+          </div>
+        </a>
+        <a href="https://github.com/" class="contact-item" target="_blank">
+          <span class="contact-item-icon">⌥</span>
+          <div>
+            <div class="contact-item-label">GitHub</div>
+            <div class="contact-item-val">github.com/sean</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/" class="contact-item" target="_blank">
+          <span class="contact-item-icon">◈</span>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-val">linkedin.com/in/sean</div>
+          </div>
+        </a>
+        <a href="#" class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-val">Philippines 🇵🇭</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="terminal-card">
+        <div class="terminal-bar">
+          <span class="dot dot-r"></span>
+          <span class="dot dot-y"></span>
+          <span class="dot dot-g"></span>
+          <span class="terminal-title">send_message.sh</span>
+        </div>
+        <div class="terminal-body" style="padding:24px">
+          <div class="contact-form">
+            <div class="form-group">
+              <label class="form-label">// your_name</label>
+              <input class="form-input" type="text" placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">// your_email</label>
+              <input class="form-input" type="email" placeholder="john@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">// subject</label>
+              <input class="form-input" type="text" placeholder="Project Collaboration" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">// message</label>
+              <textarea class="form-textarea" placeholder="Hi Sean, I'd love to discuss..."></textarea>
+            </div>
+            <button class="btn btn-primary form-submit" onclick="handleSend(this)">▸ Execute send()</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>// Built by <span>Sean</span> · Full Stack Developer</div>
+  <div><span>©</span> 2025 · sean@dev:~$</div>
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Intersection observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeUp 0.6s ease both';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.timeline-item, .project-card, .skill-group, .edu-card').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+
+  // Contact form handler
+  function handleSend(btn) {
+    btn.textContent = '▸ Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Message Sent!';
+      btn.style.background = '#00c88a';
+      setTimeout(() => {
+        btn.textContent = '▸ Execute send()';
+        btn.disabled = false;
+        btn.style.background = '';
+      }, 3000);
+    }, 1500);
+  }
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--green)' : '';
+    });
+  });
+</script>
+</body>
+</html>
